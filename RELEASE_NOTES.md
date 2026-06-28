@@ -1,0 +1,28 @@
+# Quản Gia v1.0.0
+
+Ứng dụng quản lý đồ đạc trong nhà theo **vị trí thực tế** — offline-first, có AI hỗ trợ, mã QR, bảo hành/mượn/bảo trì, sao lưu & đồng bộ.
+
+## Tải về
+- **Điện thoại Android phổ biến (64-bit):** `app-arm64-v8a-release.apk` ⭐
+- Máy 32-bit cũ: `app-armeabi-v7a-release.apk`
+- Máy ảo/x86: `app-x86_64-release.apk`
+
+> Mở file APK để cài. Nếu được hỏi, cho phép "cài từ nguồn không xác định".
+
+## Tính năng chính
+- 🌳 Cây vị trí vô hạn cấp (kéo-thả, đếm số đồ)
+- 📦 Quản lý đồ vật: ảnh, danh mục, tag, giá, tình trạng, mã vạch/QR
+- 🤖 AI on-device (miễn phí): OCR hóa đơn, gợi ý danh mục từ ảnh
+- 💬 Trợ lý hỏi-đáp kho đồ (Gemini, tùy chọn)
+- 🔖 Sinh/quét/in QR; 🛡️ bảo hành · mượn · bảo trì + nhắc nhở
+- 📊 Dashboard & báo cáo; ☁️ sao lưu JSON/Drive, đồng bộ đa thiết bị (Supabase)
+- 🌗 Tiếng Việt/English, dark mode, Material 3
+
+## Riêng tư
+Offline-first. AI (Gemini) và đồng bộ (Supabase) chỉ bật khi bạn tự nhập API key trong **Cài đặt → Tích hợp**.
+
+## Lưu ý
+- APK ký bằng debug key (đủ để cài & dùng; chưa phát hành Google Play).
+- Đồng bộ Drive cần cấu hình OAuth; Supabase cần project riêng (xem `doc/cloud_sync_setup.md`).
+
+Liên hệ: mittohoa@gmail.com

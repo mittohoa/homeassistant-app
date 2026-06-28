@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chính sách quyền riêng tư — Quản Gia</title>
+<link rel="icon" href="screenshots/icon.png" />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<script data-goatcounter="https://mittohoa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#16201e;background:#f3f8f6;line-height:1.7;margin:0;}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 24px 80px;}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+  .langs{display:flex;gap:8px;}
+  .lang{background:#e3f0ed;border:1px solid #cfe2dd;color:#004d40;padding:5px 13px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;}
+  .lang.active{background:#00695C;color:#fff;border-color:transparent;}
+  h1{color:#00695C;font-size:32px;font-weight:800;margin-top:18px;}
+  h2{color:#004d40;font-size:20px;margin-top:30px;}
+  a{color:#00695C;}
+  .muted{color:#5f6f6b;}
+  .pill{display:inline-block;background:#e3f0ed;color:#004d40;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html">← Quản Gia</a>
+    <div class="langs">
+      <button class="lang" data-lang="vi">Tiếng Việt</button>
+      <button class="lang" data-lang="en">English</button>
+    </div>
+  </div>
+
+  <h1 data-i18n="title"></h1>
+  <p class="muted" data-i18n="updated"></p>
+  <p><span class="pill" data-i18n="summaryTag"></span> <span data-i18n="summary"></span></p>
+
+  <h2 data-i18n="h1"></h2><p data-i18n="p1"></p>
+  <h2 data-i18n="h2"></h2>
+  <ul>
+    <li data-i18n="l2a"></li><li data-i18n="l2b"></li>
+    <li data-i18n="l2c"></li><li data-i18n="l2d"></li>
+  </ul>
+  <h2 data-i18n="h3"></h2>
+  <ul>
+    <li data-i18n="l3a"></li><li data-i18n="l3b"></li><li data-i18n="l3c"></li>
+  </ul>
+  <h2 data-i18n="h4"></h2><p data-i18n="p4"></p>
+  <h2 data-i18n="h5"></h2><p data-i18n="p5"></p>
+  <h2 data-i18n="h6"></h2><p data-i18n="p6"></p>
+</div>
+
+<script>
+const I18N = {
+  vi: {
+    title:"Chính sách quyền riêng tư",
+    updated:"Cập nhật: 06/2026 · Áp dụng cho ứng dụng Quản Gia và trang web này.",
+    summaryTag:"Tóm tắt",
+    summary:"Quản Gia là ứng dụng offline-first: toàn bộ dữ liệu đồ đạc của bạn được lưu ngay trên thiết bị. App không thu thập dữ liệu cá nhân theo mặc định. Các tính năng cần internet đều là tùy chọn và chỉ hoạt động khi bạn tự cung cấp khóa (API key) của mình.",
+    h1:"1. Dữ liệu lưu trên máy",
+    p1:"Danh sách vị trí, đồ vật, ảnh, bảo hành, mượn, bảo trì, lịch sử… lưu trong cơ sở dữ liệu SQLite cục bộ. Dữ liệu này không được gửi đi đâu trừ khi bạn chủ động bật các tính năng dưới đây.",
+    h2:"2. Tính năng tùy chọn (do bạn bật)",
+    l2a:"Trợ lý AI (Google Gemini): khi bạn nhập Gemini API key và đặt câu hỏi, nội dung câu hỏi + tóm tắt kho đồ liên quan được gửi tới Google để tạo câu trả lời. Tắt = không gửi.",
+    l2b:"Đồng bộ đám mây (Supabase): khi bạn nhập URL/key Supabase và đăng nhập, dữ liệu được đồng bộ tới project Supabase của chính bạn.",
+    l2c:"Sao lưu Google Drive: khi bạn đăng nhập Google, file sao lưu (.zip) được lưu vào thư mục ẩn riêng của app trên Drive của bạn.",
+    l2d:"Quyền: Camera (chụp ảnh/quét QR), Thông báo (nhắc bảo hành/mượn/bảo trì). Bạn có thể từ chối.",
+    h3:"3. Thống kê (analytics)",
+    l3a:"Trang web này: dùng thống kê ẩn danh, không cookie, không định danh (GoatCounter) — chỉ đếm lượt xem tổng hợp.",
+    l3b:"Lượt tải APK: là số liệu công khai của GitHub Releases.",
+    l3c:"Trong ứng dụng (nếu được bật): chỉ ghi nhận sự kiện ẩn danh, không kèm dữ liệu đồ đạc/cá nhân (vd: mở app, dùng tính năng X). Có thể tắt trong Cài đặt.",
+    h4:"4. Chia sẻ dữ liệu",
+    p4:"Chúng tôi không bán hay chia sẻ dữ liệu của bạn. Dữ liệu chỉ đi tới các dịch vụ bạn tự kết nối (Google, Supabase) theo chính sách của các dịch vụ đó.",
+    h5:"5. Quyền của bạn",
+    p5:"Bạn toàn quyền xuất (JSON), xóa, khôi phục dữ liệu trong app. Gỡ app sẽ xóa dữ liệu cục bộ.",
+    h6:"6. Liên hệ", p6:"Email: mittohoa@gmail.com",
+  },
+  en: {
+    title:"Privacy Policy",
+    updated:"Updated: 06/2026 · Applies to the Quản Gia app and this website.",
+    summaryTag:"Summary",
+    summary:"Quản Gia is offline-first: all your inventory data is stored on your device. The app collects no personal data by default. Internet features are optional and only work when you provide your own API keys.",
+    h1:"1. Data stored on device",
+    p1:"Locations, items, photos, warranties, lending, maintenance, history… are stored in a local SQLite database. This data is never sent anywhere unless you enable the features below.",
+    h2:"2. Optional features (you enable)",
+    l2a:"AI Assistant (Google Gemini): when you enter a Gemini API key and ask a question, the question + a relevant inventory summary is sent to Google to generate the answer. Off = nothing sent.",
+    l2b:"Cloud sync (Supabase): when you enter your Supabase URL/key and sign in, data syncs to your own Supabase project.",
+    l2c:"Google Drive backup: when you sign in with Google, backup files (.zip) are saved to the app's private hidden folder on your Drive.",
+    l2d:"Permissions: Camera (photos/QR scan), Notifications (warranty/lending/maintenance reminders). You may decline.",
+    h3:"3. Analytics",
+    l3a:"This website: anonymous, cookie-less analytics (GoatCounter) — aggregate page views only.",
+    l3b:"APK downloads: public counts from GitHub Releases.",
+    l3c:"In-app (if enabled): anonymous events only, with no inventory/personal data (e.g. app open, feature X used). Can be turned off in Settings.",
+    h4:"4. Data sharing",
+    p4:"We do not sell or share your data. Data only goes to services you connect yourself (Google, Supabase) under their policies.",
+    h5:"5. Your rights",
+    p5:"You can export (JSON), delete, and restore data in the app. Uninstalling removes local data.",
+    h6:"6. Contact", p6:"Email: mittohoa@gmail.com",
+  },
+};
+function setLang(lang){
+  const d=I18N[lang]||I18N.vi; document.documentElement.lang=lang;
+  document.title=(lang==='en'?'Privacy Policy':'Chính sách quyền riêng tư')+' — Quản Gia';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n'); if(d[k]!=null) el.textContent=d[k];});
+  document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+  try{localStorage.setItem('qg_lang',lang)}catch(e){}
+}
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+const saved=(function(){try{return localStorage.getItem('qg_lang')}catch(e){return null}})();
+const browserEn=(navigator.language||'vi').toLowerCase().startsWith('en');
+setLang(saved||(browserEn?'en':'vi'));
+</script>
+</body>
+</html>

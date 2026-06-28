@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quản Gia — Quản lý đồ đạc trong nhà</title>
+<meta name="description" content="Quản Gia: quản lý đồ đạc trong nhà theo vị trí thực tế. Offline-first, AI, QR, bảo hành, đồng bộ. Tìm mọi đồ trong dưới 10 giây." />
+<meta property="og:title" content="Quản Gia — Home inventory" />
+<meta property="og:description" content="Every item at home — found in under 10 seconds." />
+<meta property="og:image" content="screenshots/icon.png" />
+<link rel="icon" href="screenshots/icon.png" />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<!-- Thống kê lượt xem (ẩn danh, không cookie). Thay YOURCODE bằng mã GoatCounter của bạn. -->
+<script data-goatcounter="https://mittohoa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root{--teal:#00695C;--teal-d:#004d40;--mint:#b2dfdb;--amber:#ffb300;--ink:#16201e;--muted:#5f6f6b;--bg:#f3f8f6;--card:#fff;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;}
+  a{color:var(--teal);text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  header{background:radial-gradient(1200px 500px at 70% -10%,#0a8a7a 0%,var(--teal) 45%,var(--teal-d) 100%);color:#fff;padding:28px 0 96px;position:relative;overflow:hidden;}
+  .topbar{display:flex;justify-content:flex-end;gap:8px;}
+  .lang{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;}
+  .lang.active{background:var(--amber);color:#2a1d00;border-color:transparent;}
+  .hero{display:flex;align-items:center;gap:56px;flex-wrap:wrap;margin-top:28px;}
+  .hero-text{flex:1 1 360px;}
+  .logo{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.25);}
+  h1{font-size:52px;font-weight:800;letter-spacing:-1px;margin:24px 0 8px;}
+  .tagline{font-size:22px;opacity:.92;max-width:520px;}
+  .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:14px 26px;border-radius:14px;transition:transform .15s;}
+  .btn-primary{background:var(--amber);color:#2a1d00;box-shadow:0 8px 24px rgba(255,179,0,.4);}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);}
+  .btn:hover{transform:translateY(-2px);}
+  .hero-shot{flex:0 0 300px;display:flex;justify-content:center;}
+  .hero-shot img{width:280px;border-radius:32px;border:8px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.4);}
+  section{padding:72px 0;}
+  h2{font-size:34px;font-weight:800;text-align:center;letter-spacing:-.5px;}
+  .sub{text-align:center;color:var(--muted);margin:10px auto 48px;max-width:560px;}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+  .feat{background:var(--card);border-radius:18px;padding:28px;border:1px solid #e3ece9;transition:transform .15s,box-shadow .15s;}
+  .feat:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,80,70,.1);}
+  .feat .ic{font-size:30px;}
+  .feat h3{font-size:19px;margin:14px 0 6px;}
+  .feat p{color:var(--muted);font-size:15px;}
+  .shots{display:flex;gap:24px;overflow-x:auto;padding:8px 0 16px;scroll-snap-type:x mandatory;}
+  .shots img{width:250px;flex:0 0 auto;border-radius:24px;scroll-snap-align:center;box-shadow:0 18px 50px rgba(0,80,70,.18);border:1px solid #e3ece9;}
+  .alt{background:#fff;}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s;}
+  .step{background:var(--card);border-radius:16px;padding:24px;border:1px solid #e3ece9;}
+  .step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--teal-d);font-weight:800;margin-bottom:12px;}
+  .tech{text-align:center;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px;}
+  .chip{background:#e3f0ed;color:var(--teal-d);padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;}
+  footer{background:var(--teal-d);color:#cfe9e4;padding:40px 0;text-align:center;}
+  footer a{color:#fff;}
+  .note{background:#fff6e0;border:1px solid #ffe2a8;color:#7a5800;padding:14px 18px;border-radius:12px;max-width:760px;margin:32px auto 0;font-size:14px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <button class="lang" data-lang="vi">Tiếng Việt</button>
+      <button class="lang" data-lang="en">English</button>
+    </div>
+    <div class="hero">
+      <div class="hero-text">
+        <img class="logo" src="screenshots/icon.png" alt="Quản Gia" />
+        <h1>Quản Gia</h1>
+        <p class="tagline" data-i18n="tagline"></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/mittohoa/homeassistant-app/releases/latest" data-i18n="btnDownload"></a>
+          <a class="btn btn-ghost" href="https://github.com/mittohoa/homeassistant-app" data-i18n="btnSource"></a>
+        </div>
+      </div>
+      <div class="hero-shot"><img src="screenshots/dashboard.png" alt="Dashboard" /></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 data-i18n="whyTitle"></h2>
+    <p class="sub" data-i18n="whySub"></p>
+    <div class="features">
+      <div class="feat"><div class="ic">🌳</div><h3 data-i18n="f1t"></h3><p data-i18n="f1d"></p></div>
+      <div class="feat"><div class="ic">📦</div><h3 data-i18n="f2t"></h3><p data-i18n="f2d"></p></div>
+      <div class="feat"><div class="ic">🤖</div><h3 data-i18n="f3t"></h3><p data-i18n="f3d"></p></div>
+      <div class="feat"><div class="ic">💬</div><h3 data-i18n="f4t"></h3><p data-i18n="f4d"></p></div>
+      <div class="feat"><div class="ic">🔖</div><h3 data-i18n="f5t"></h3><p data-i18n="f5d"></p></div>
+      <div class="feat"><div class="ic">🛡️</div><h3 data-i18n="f6t"></h3><p data-i18n="f6d"></p></div>
+      <div class="feat"><div class="ic">📊</div><h3 data-i18n="f7t"></h3><p data-i18n="f7d"></p></div>
+      <div class="feat"><div class="ic">☁️</div><h3 data-i18n="f8t"></h3><p data-i18n="f8d"></p></div>
+      <div class="feat"><div class="ic">🌗</div><h3 data-i18n="f9t"></h3><p data-i18n="f9d"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 data-i18n="shotsTitle"></h2>
+    <p class="sub" data-i18n="shotsSub"></p>
+    <div class="shots">
+      <img src="screenshots/dashboard.png" alt="Dashboard" />
+      <img src="screenshots/items.png" alt="Items" />
+      <img src="screenshots/reports.png" alt="Reports" />
+      <img src="screenshots/settings.png" alt="Settings" />
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-i18n="stepsTitle"></h2>
+    <div class="steps">
+      <div class="step"><h3 data-i18n="s1t"></h3><p data-i18n="s1d"></p></div>
+      <div class="step"><h3 data-i18n="s2t"></h3><p data-i18n="s2d"></p></div>
+      <div class="step"><h3 data-i18n="s3t"></h3><p data-i18n="s3d"></p></div>
+    </div>
+    <div class="note" data-i18n="privacyNote"></div>
+  </div>
+</section>
+
+<section class="alt tech">
+  <div class="wrap">
+    <h2 data-i18n="techTitle"></h2>
+    <p class="sub" data-i18n="techSub"></p>
+    <div class="chips">
+      <span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Drift / SQLite</span>
+      <span class="chip">GoRouter</span><span class="chip">Material 3</span><span class="chip">ML Kit</span>
+      <span class="chip">Gemini</span><span class="chip">Supabase</span><span class="chip">mobile_scanner</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Quản Gia</b> — <span data-i18n="footerSrc"></span> <a href="https://github.com/mittohoa/homeassistant-app">github.com/mittohoa/homeassistant-app</a></p>
+    <p style="margin-top:8px;"><span data-i18n="footerContact"></span> <a href="mailto:mittohoa@gmail.com">mittohoa@gmail.com</a> · <a href="privacy.html" data-i18n="footerPrivacy"></a></p>
+    <p style="opacity:.7;margin-top:8px;">Made with Flutter • © 2026</p>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  vi: {
+    tagline: "Mọi đồ vật trong nhà — tìm thấy trong dưới 10 giây.",
+    btnDownload: "⬇️ Tải APK Android", btnSource: "★ Mã nguồn trên GitHub",
+    whyTitle: "Vì sao là Quản Gia?",
+    whySub: "Quản lý theo vị trí thực tế (Nhà › Phòng › Tủ › Ngăn), không phải danh sách phẳng. Offline-first, riêng tư, có AI hỗ trợ.",
+    f1t:"Cây vị trí vô hạn cấp", f1d:"Sắp đồ theo phòng/tủ/ngăn, kéo-thả di chuyển, đếm số đồ từng nơi.",
+    f2t:"Quản lý đồ vật đầy đủ", f2d:"Ảnh, danh mục, tag, giá, số lượng, tình trạng, mã vạch/QR.",
+    f3t:"AI hỗ trợ nhập liệu", f3d:"OCR hóa đơn tự điền giá/ngày, gợi ý danh mục từ ảnh — chạy ngay trên máy, miễn phí.",
+    f4t:"Trợ lý hỏi-đáp", f4d:"\"Máy khoan ở đâu?\", \"Đồ nào sắp hết bảo hành?\" — trả lời dựa trên kho đồ của bạn.",
+    f5t:"Mã QR cho đồ vật", f5d:"Sinh & in QR, quét để mở nhanh; quét mã vạch khi thêm đồ.",
+    f6t:"Bảo hành · Mượn · Bảo trì", f6d:"Nhắc hết hạn bảo hành, nhắc trả đồ, lịch bảo trì định kỳ.",
+    f7t:"Thống kê & Báo cáo", f7d:"Tổng giá trị, biểu đồ theo phòng/danh mục, chi tiêu theo tháng.",
+    f8t:"Sao lưu & Đồng bộ", f8d:"Xuất JSON, sao lưu Google Drive, đồng bộ đa thiết bị (Supabase).",
+    f9t:"Đa ngôn ngữ · Dark mode", f9d:"Tiếng Việt & English, sáng/tối, chỉnh cỡ chữ — Material 3.",
+    shotsTitle:"Giao diện", shotsSub:"Material 3, font Be Vietnam Pro, gọn gàng dễ dùng.",
+    stepsTitle:"Cài đặt trong 3 bước",
+    s1t:"Tải APK", s1d:"Tải bản arm64 mới nhất từ trang Releases.",
+    s2t:"Cài đặt", s2d:"Mở file APK, cho phép cài từ nguồn ngoài nếu được hỏi.",
+    s3t:"Dùng ngay", s3d:"Hoạt động offline. AI/đám mây là tùy chọn — tự nhập key trong Cài đặt nếu cần.",
+    privacyNote:"🔒 Riêng tư: Quản Gia chạy offline-first. Tính năng AI (Gemini) và đồng bộ (Supabase) chỉ bật khi bạn tự nhập API key của mình trong Cài đặt → Tích hợp. Không nhập thì không có dữ liệu nào rời khỏi máy.",
+    techTitle:"Công nghệ", techSub:"Flutter · Clean Architecture · offline-first.",
+    footerSrc:"mã nguồn mở trên", footerContact:"Liên hệ:", footerPrivacy:"Chính sách quyền riêng tư",
+  },
+  en: {
+    tagline: "Every item at home — found in under 10 seconds.",
+    btnDownload: "⬇️ Download Android APK", btnSource: "★ Source on GitHub",
+    whyTitle: "Why Quản Gia?",
+    whySub: "Organize by real location (Home › Room › Cabinet › Drawer), not a flat list. Offline-first, private, AI-assisted.",
+    f1t:"Unlimited location tree", f1d:"Organize by room/cabinet/drawer, drag-drop to move, item counts per node.",
+    f2t:"Full item management", f2d:"Photos, category, tags, price, quantity, status, barcode/QR.",
+    f3t:"AI-assisted data entry", f3d:"Receipt OCR auto-fills price/date, category suggestion from photo — on-device, free.",
+    f4t:"Q&A assistant", f4d:"\"Where is the drill?\", \"What's expiring soon?\" — answered from your inventory.",
+    f5t:"QR for every item", f5d:"Generate & print QR, scan to open; scan barcodes when adding items.",
+    f6t:"Warranty · Lending · Upkeep", f6d:"Warranty-expiry reminders, return reminders, periodic maintenance.",
+    f7t:"Stats & Reports", f7d:"Total value, charts by room/category, monthly spending.",
+    f8t:"Backup & Sync", f8d:"Export JSON, Google Drive backup, multi-device sync (Supabase).",
+    f9t:"Multi-language · Dark mode", f9d:"Vietnamese & English, light/dark, text scaling — Material 3.",
+    shotsTitle:"Screenshots", shotsSub:"Material 3, Be Vietnam Pro font, clean and simple.",
+    stepsTitle:"Set up in 3 steps",
+    s1t:"Download APK", s1d:"Grab the latest arm64 build from Releases.",
+    s2t:"Install", s2d:"Open the APK, allow install from unknown sources if asked.",
+    s3t:"Use it", s3d:"Works offline. AI/cloud are optional — add your own keys in Settings if needed.",
+    privacyNote:"🔒 Privacy: Quản Gia is offline-first. AI (Gemini) and sync (Supabase) only turn on when you enter your own API keys in Settings → Integrations. Otherwise no data ever leaves your device.",
+    techTitle:"Built with", techSub:"Flutter · Clean Architecture · offline-first.",
+    footerSrc:"open source on", footerContact:"Contact:", footerPrivacy:"Privacy policy",
+  },
+};
+function setLang(lang){
+  const d = I18N[lang] || I18N.vi;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n'); if(d[k]!=null) el.textContent = d[k];
+  });
+  document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+  try{ localStorage.setItem('qg_lang', lang); }catch(e){}
+}
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+const saved = (function(){try{return localStorage.getItem('qg_lang')}catch(e){return null}})();
+const browserEn = (navigator.language||'vi').toLowerCase().startsWith('en');
+setLang(saved || (browserEn ? 'en' : 'vi'));
+</script>
+</body>
+</html>
