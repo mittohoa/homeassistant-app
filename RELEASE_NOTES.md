@@ -1,6 +1,8 @@
-# Quản Gia v1.0.0
+# Quản Gia
 
 Ứng dụng quản lý đồ đạc trong nhà theo **vị trí thực tế** — offline-first, có AI hỗ trợ, mã QR, bảo hành/mượn/bảo trì, sao lưu & đồng bộ.
+
+> Số phiên bản xem ở tiêu đề Release.
 
 ## Tải về
 - **Điện thoại Android phổ biến (64-bit):** `app-arm64-v8a-release.apk` ⭐
