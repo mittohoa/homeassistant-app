@@ -93,6 +93,9 @@
       <div class="feat"><div class="ic">🛡️</div><h3 data-i18n="f6t"></h3><p data-i18n="f6d"></p></div>
       <div class="feat"><div class="ic">📊</div><h3 data-i18n="f7t"></h3><p data-i18n="f7d"></p></div>
       <div class="feat"><div class="ic">☁️</div><h3 data-i18n="f8t"></h3><p data-i18n="f8d"></p></div>
+      <div class="feat"><div class="ic">🗂️</div><h3 data-i18n="f10t"></h3><p data-i18n="f10d"></p></div>
+      <div class="feat"><div class="ic">🔐</div><h3 data-i18n="f11t"></h3><p data-i18n="f11d"></p></div>
+      <div class="feat"><div class="ic">🧩</div><h3 data-i18n="f12t"></h3><p data-i18n="f12d"></p></div>
       <div class="feat"><div class="ic">🌗</div><h3 data-i18n="f9t"></h3><p data-i18n="f9d"></p></div>
     </div>
   </div>
@@ -151,14 +154,17 @@ const I18N = {
     whyTitle: "Vì sao là Quản Gia?",
     whySub: "Quản lý theo vị trí thực tế (Nhà › Phòng › Tủ › Ngăn), không phải danh sách phẳng. Offline-first, riêng tư, có AI hỗ trợ.",
     f1t:"Cây vị trí vô hạn cấp", f1d:"Sắp đồ theo phòng/tủ/ngăn, kéo-thả di chuyển, đếm số đồ từng nơi.",
-    f2t:"Quản lý đồ vật đầy đủ", f2d:"Ảnh, danh mục, tag, giá, số lượng, tình trạng, mã vạch/QR.",
-    f3t:"AI hỗ trợ nhập liệu", f3d:"OCR hóa đơn tự điền giá/ngày, gợi ý danh mục từ ảnh — chạy ngay trên máy, miễn phí.",
+    f2t:"Quản lý đồ vật đầy đủ", f2d:"Ảnh, danh mục, tag, giá, số lượng, tình trạng, mã vạch/QR, thuộc tính tùy chỉnh.",
+    f3t:"AI hỗ trợ nhập liệu", f3d:"OCR hóa đơn tự điền giá/ngày, gợi ý danh mục từ ảnh, nhập bằng giọng nói — chạy ngay trên máy, miễn phí.",
     f4t:"Trợ lý hỏi-đáp", f4d:"\"Máy khoan ở đâu?\", \"Đồ nào sắp hết bảo hành?\" — trả lời dựa trên kho đồ của bạn.",
     f5t:"Mã QR cho đồ vật", f5d:"Sinh & in QR, quét để mở nhanh; quét mã vạch khi thêm đồ.",
     f6t:"Bảo hành · Mượn · Bảo trì", f6d:"Nhắc hết hạn bảo hành, nhắc trả đồ, lịch bảo trì định kỳ.",
-    f7t:"Thống kê & Báo cáo", f7d:"Tổng giá trị, biểu đồ theo phòng/danh mục, chi tiêu theo tháng.",
+    f7t:"Thống kê & Báo cáo", f7d:"4 tab (Tài sản · Cảnh báo · Hoạt động · Thông số): tổng giá trị, biểu đồ, chi tiêu, thống kê thông số số học.",
     f8t:"Sao lưu & Đồng bộ", f8d:"Xuất JSON, sao lưu Google Drive, đồng bộ đa thiết bị (Supabase).",
-    f9t:"Đa ngôn ngữ · Dark mode", f9d:"Tiếng Việt & English, sáng/tối, chỉnh cỡ chữ — Material 3.",
+    f9t:"Đa ngôn ngữ · Dark mode", f9d:"Tiếng Việt & English, sáng/tối, chỉnh cỡ chữ, màu nhấn — Material 3.",
+    f10t:"Danh mục đa cấp & thông số", f10d:"Danh mục cha-con + mẫu thông số theo loại đồ (HSD, bảo hành, kích thước…) để nhập nhanh và thống kê.",
+    f11t:"Khóa sinh trắc học", f11d:"Bảo vệ riêng tư: yêu cầu vân tay/khuôn mặt khi mở app.",
+    f12t:"Widget & Đa nền tảng", f12d:"Widget màn hình chính Android; giao diện thích ứng điện thoại/tablet/desktop.",
     shotsTitle:"Giao diện", shotsSub:"Material 3, font Be Vietnam Pro, gọn gàng dễ dùng.",
     stepsTitle:"Cài đặt trong 3 bước",
     s1t:"Tải APK", s1d:"Tải bản arm64 mới nhất từ trang Releases.",
@@ -174,14 +180,17 @@ const I18N = {
     whyTitle: "Why Quản Gia?",
     whySub: "Organize by real location (Home › Room › Cabinet › Drawer), not a flat list. Offline-first, private, AI-assisted.",
     f1t:"Unlimited location tree", f1d:"Organize by room/cabinet/drawer, drag-drop to move, item counts per node.",
-    f2t:"Full item management", f2d:"Photos, category, tags, price, quantity, status, barcode/QR.",
-    f3t:"AI-assisted data entry", f3d:"Receipt OCR auto-fills price/date, category suggestion from photo — on-device, free.",
+    f2t:"Full item management", f2d:"Photos, category, tags, price, quantity, status, barcode/QR, custom attributes.",
+    f3t:"AI-assisted data entry", f3d:"Receipt OCR auto-fills price/date, category suggestion from photo, voice input — on-device, free.",
     f4t:"Q&A assistant", f4d:"\"Where is the drill?\", \"What's expiring soon?\" — answered from your inventory.",
     f5t:"QR for every item", f5d:"Generate & print QR, scan to open; scan barcodes when adding items.",
     f6t:"Warranty · Lending · Upkeep", f6d:"Warranty-expiry reminders, return reminders, periodic maintenance.",
-    f7t:"Stats & Reports", f7d:"Total value, charts by room/category, monthly spending.",
+    f7t:"Stats & Reports", f7d:"4 tabs (Assets · Alerts · Activity · Specs): total value, charts, spending, numeric-spec stats.",
     f8t:"Backup & Sync", f8d:"Export JSON, Google Drive backup, multi-device sync (Supabase).",
-    f9t:"Multi-language · Dark mode", f9d:"Vietnamese & English, light/dark, text scaling — Material 3.",
+    f9t:"Multi-language · Dark mode", f9d:"Vietnamese & English, light/dark, text scaling, accent color — Material 3.",
+    f10t:"Nested categories & specs", f10d:"Parent-child categories + per-type spec templates (expiry, warranty, dimensions…) for fast entry and stats.",
+    f11t:"Biometric lock", f11d:"Protect privacy: require fingerprint/face to open the app.",
+    f12t:"Widget & multi-platform", f12d:"Android home-screen widget; adaptive UI for phone/tablet/desktop.",
     shotsTitle:"Screenshots", shotsSub:"Material 3, Be Vietnam Pro font, clean and simple.",
     stepsTitle:"Set up in 3 steps",
     s1t:"Download APK", s1d:"Grab the latest arm64 build from Releases.",
